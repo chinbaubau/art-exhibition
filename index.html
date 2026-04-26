@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>藝境無限 — 2024 美術實驗班畢業聯展</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ── Design Tokens ─────────────────────────────────────────────── */
+:root {
+  --bg-deep:     #06081A;
+  --bg-mid:      #0A0D28;
+  --bg-surface:  #0E1235;
+  --bg-light:    #F4F3EF;
+  --bg-lighter:  #FAFAF8;
+  --teal:        #4DD9C0;
+  --teal-dim:    #2BA896;
+  --gold:        #F5C842;
+  --gold-dim:    #C9A030;
+  --lavender:    #C084FC;
+  --lavender-dim:#9B5FD0;
+  --rose:        #F9A8C9;
+  --text-bright: #F8F9FF;
+  --text-mid:    #A8B0D8;
+  --text-dark:   #1A1D3A;
+  --text-muted:  #6B7199;
+  --border-glow: rgba(77,217,192,0.15);
+  --border-dim:  rgba(255,255,255,0.07);
+  --card-bg:     rgba(14,18,53,0.7);
+  --radius-sm:   6px;
+  --radius-md:   14px;
+  --radius-lg:   24px;
+  --transition:  0.4s cubic-bezier(0.16,1,0.3,1);
+}
+
+/* ── Reset ─────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg-deep);
+  color: var(--text-bright);
+  font-family: 'Noto Sans SC', 'Inter', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+/* ── Navigation ────────────────────────────────────────────────── */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 0 48px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background var(--transition), backdrop-filter var(--transition), border-color var(--transition);
+  border-bottom: 1px solid transparent;
+}
+.nav.scrolled {
+  background: rgba(6,8,26,0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom-color: var(--border-dim);
+}
+.nav-logo {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-bright);
+}
+.nav-logo span {
+  color: var(--teal);
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--text-mid);
+  transition: color 0.25s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0; right: 0;
+  height: 1px;
+  background: var(--teal);
+  transform: scaleX(0);
+  transition: transform 0.25s;
+  transform-origin: left;
+}
+.nav-links a:hover { color: var(--teal); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-cta {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--bg-deep);
+  background: var(--teal);
+  padding: 9px 22px;
+  border-radius: 100px;
+  transition: background 0.25s, transform 0.2s;
+}
+.nav-cta:hover { background: var(--teal-dim); transform: translateY(-1px); }
+
+/* ── Hero ───────────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#particle-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero-orbs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  animation: float-orb 12s ease-in-out infinite;
+}
+.orb-1 {
+  width: 560px; height: 560px;
+  background: radial-gradient(circle, #4DD9C0 0%, transparent 70%);
+  top: -120px; left: -80px;
+  animation-delay: 0s;
+}
+.orb-2 {
+  width: 480px; height: 480px;
+  background: radial-gradient(circle, #C084FC 0%, transparent 70%);
+  bottom: -60px; right: -60px;
+  animation-delay: -4s;
+}
+.orb-3 {
+  width: 360px; height: 360px;
+  background: radial-gradient(circle, #F5C842 0%, transparent 70%);
+  top: 40%; left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.18;
+  animation-delay: -8s;
+}
+@keyframes float-orb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(30px, -40px) scale(1.05); }
+  66%       { transform: translate(-20px, 25px) scale(0.97); }
+}
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 120px 24px 80px;
+  max-width: 900px;
+}
+.hero-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fade-up 0.8s var(--transition) 0.2s forwards;
+}
+.hero-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(72px, 14vw, 148px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text-bright);
+  margin-bottom: 8px;
+  overflow: visible;
+}
+.hero-title-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(40px) rotateX(20deg);
+  animation: char-reveal 0.7s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+.hero-title-sub {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(12px, 2vw, 18px);
+  font-weight: 400;
+  letter-spacing: 0.4em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: fade-up 0.8s var(--transition) 1.0s forwards;
+}
+.hero-desc {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: clamp(14px, 1.8vw, 18px);
+  font-weight: 300;
+  line-height: 2;
+  letter-spacing: 0.06em;
+  color: var(--text-mid);
+  max-width: 600px;
+  margin: 0 auto 48px;
+  opacity: 0;
+  animation: fade-up 0.8s var(--transition) 1.2s forwards;
+}
+.hero-desc em {
+  color: var(--text-bright);
+  font-style: normal;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fade-up 0.8s var(--transition) 1.4s forwards;
+}
+.btn-primary {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--bg-deep);
+  background: linear-gradient(135deg, var(--teal) 0%, #38C8AF 100%);
+  padding: 14px 36px;
+  border-radius: 100px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 30px rgba(77,217,192,0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 50px rgba(77,217,192,0.5);
+}
+.btn-secondary {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--text-mid);
+  border: 1px solid var(--border-dim);
+  padding: 14px 32px;
+  border-radius: 100px;
+  transition: color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.btn-secondary:hover {
+  color: var(--text-bright);
+  border-color: rgba(255,255,255,0.2);
+  transform: translateY(-2px);
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: fade-up 0.8s var(--transition) 1.8s forwards;
+}
+.hero-scroll-line {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, transparent, var(--teal));
+  animation: scroll-pulse 2s ease-in-out infinite;
+}
+.hero-scroll-text {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+@keyframes scroll-pulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(0.8); }
+  50%       { opacity: 1;   transform: scaleY(1); }
+}
+@keyframes char-reveal {
+  to { opacity: 1; transform: translateY(0) rotateX(0); }
+}
+@keyframes fade-up {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Separator ──────────────────────────────────────────────────── */
+.sep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 0 48px;
+}
+.sep-line { flex: 1; height: 1px; background: var(--border-dim); }
+.sep-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--teal); opacity: 0.5; }
+
+/* ── About ──────────────────────────────────────────────────────── */
+.about {
+  background: var(--bg-light);
+  color: var(--text-dark);
+  padding: 120px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.about::before {
+  content: '藝';
+  position: absolute;
+  top: -40px; right: 60px;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 360px;
+  font-weight: 700;
+  color: rgba(77,217,192,0.06);
+  pointer-events: none;
+  line-height: 1;
+}
+.about-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.about-label {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--teal-dim);
+  margin-bottom: 20px;
+}
+.about-heading {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: var(--text-dark);
+  margin-bottom: 24px;
+}
+.about-heading strong {
+  color: var(--teal-dim);
+  font-weight: 700;
+}
+.about-body {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 2;
+  letter-spacing: 0.04em;
+  color: #3A3D5C;
+  margin-bottom: 16px;
+}
+.about-right {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: 8px;
+}
+.about-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 28px 32px;
+  background: rgba(255,255,255,0.7);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(77,217,192,0.15);
+  backdrop-filter: blur(8px);
+}
+.about-stat-num {
+  font-family: 'Cinzel', serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--teal-dim);
+  line-height: 1;
+}
+.about-stat-label {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+.about-quote {
+  padding: 28px 32px;
+  border-left: 3px solid var(--teal-dim);
+  background: rgba(77,217,192,0.04);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+.about-quote p {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  color: #2A2D4A;
+  font-style: italic;
+}
+
+/* ── Works ──────────────────────────────────────────────────────── */
+.works {
+  background: var(--bg-mid);
+  padding: 120px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.section-header {
+  max-width: 1100px;
+  margin: 0 auto 64px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+.section-label {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-bright);
+  line-height: 1.2;
+}
+.section-link {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  border-bottom: 1px solid rgba(245,200,66,0.3);
+  padding-bottom: 2px;
+  white-space: nowrap;
+  transition: border-color 0.2s;
+}
+.section-link:hover { border-color: var(--gold); }
+.works-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.work-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+}
+.work-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-glow);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(77,217,192,0.08);
+}
+.work-artwork {
+  width: 100%;
+  aspect-ratio: 4/3;
+  position: relative;
+  overflow: hidden;
+}
+.art-1 { background: linear-gradient(135deg, #1A0A2E 0%, #2D1B5E 40%, #4A2080 70%, #1A3A5C 100%); }
+.art-1::before {
+  content: '';
+  position: absolute;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(192,132,252,0.6) 0%, transparent 70%);
+  top: 20%; left: 15%;
+  filter: blur(20px);
+}
+.art-1::after {
+  content: '';
+  position: absolute;
+  width: 140px; height: 2px;
+  background: rgba(248,249,255,0.8);
+  top: 60%; left: 30%;
+  transform: rotate(-15deg);
+  box-shadow: 0 0 30px rgba(255,255,255,0.5);
+}
+.art-2 { background: linear-gradient(160deg, #0A1A0A 0%, #0D3322 50%, #1A4A2A 100%); }
+.art-2::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(45deg, transparent 0px, transparent 8px, rgba(77,217,192,0.06) 8px, rgba(77,217,192,0.06) 9px),
+    repeating-linear-gradient(-45deg, transparent 0px, transparent 8px, rgba(77,217,192,0.06) 8px, rgba(77,217,192,0.06) 9px);
+}
+.art-2::after {
+  content: '';
+  position: absolute;
+  width: 80px; height: 80px;
+  background: rgba(77,217,192,0.7);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%) rotate(45deg);
+  filter: blur(2px);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+.art-3 { background: linear-gradient(200deg, #1A0A14 0%, #3A1A2A 40%, #5A2A0A 80%, #3A2000 100%); }
+.art-3::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 30%, rgba(245,200,66,0.4) 0%, transparent 50%),
+              radial-gradient(ellipse at 30% 70%, rgba(249,168,201,0.3) 0%, transparent 50%);
+}
+.art-4 {
+  background: #080C1A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.art-4::before {
+  content: '';
+  position: absolute;
+  width: 160px; height: 200px;
+  border: 1px solid rgba(77,217,192,0.4);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%) rotate(8deg);
+}
+.art-4::after {
+  content: '';
+  position: absolute;
+  width: 100px; height: 140px;
+  border: 1px solid rgba(245,200,66,0.3);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%) rotate(-12deg);
+}
+.art-5 { background: linear-gradient(110deg, #0A0A1A 0%, #1A1A3A 50%, #2A1040 100%); }
+.art-5::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-radial-gradient(circle at 50% 50%, transparent 20px, rgba(192,132,252,0.05) 21px, transparent 40px, rgba(192,132,252,0.05) 41px, transparent 60px);
+}
+.art-5::after {
+  content: '';
+  position: absolute;
+  width: 120px; height: 120px;
+  background: radial-gradient(circle, rgba(192,132,252,0.8) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  filter: blur(15px);
+}
+.art-6 { background: linear-gradient(180deg, #061420 0%, #0A2030 40%, #153040 100%); }
+.art-6::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 60%, rgba(77,217,192,0.2) 0%, transparent 40%),
+    radial-gradient(ellipse at 70% 40%, rgba(100,200,255,0.15) 0%, transparent 40%);
+}
+.art-6::after {
+  content: '';
+  position: absolute;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(77,217,192,0.6), transparent);
+  top: 60%;
+}
+.work-badge {
+  position: absolute;
+  top: 16px; right: 16px;
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: rgba(6,8,26,0.7);
+  backdrop-filter: blur(8px);
+  color: var(--text-mid);
+  border: 1px solid var(--border-dim);
+}
+.work-info {
+  padding: 24px 28px 28px;
+}
+.work-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-bright);
+  margin-bottom: 8px;
+  data-pretext="true";
+}
+.work-artist {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--teal);
+  margin-bottom: 4px;
+}
+.work-medium {
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+/* ── Artists ────────────────────────────────────────────────────── */
+.artists {
+  background: var(--bg-lighter);
+  color: var(--text-dark);
+  padding: 120px 48px;
+}
+.artists-inner { max-width: 1100px; margin: 0 auto; }
+.artists-header { margin-bottom: 64px; }
+.artists-label {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--lavender-dim);
+  margin-bottom: 16px;
+}
+.artists-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+}
+.artists-subtitle {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+  color: #555880;
+  max-width: 560px;
+}
+.artists-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+}
+.artist-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.6);
+  border: 1px solid rgba(77,217,192,0.1);
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+.artist-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(77,160,192,0.12);
+  background: rgba(255,255,255,0.9);
+}
+.artist-avatar {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: white;
+  flex-shrink: 0;
+}
+.avatar-1 { background: linear-gradient(135deg, #4DD9C0, #38B2AC); }
+.avatar-2 { background: linear-gradient(135deg, #C084FC, #9B5FD0); }
+.avatar-3 { background: linear-gradient(135deg, #F5C842, #C9A030); }
+.avatar-4 { background: linear-gradient(135deg, #F9A8C9, #E879A0); }
+.avatar-5 { background: linear-gradient(135deg, #6EE7B7, #34D399); }
+.avatar-6 { background: linear-gradient(135deg, #93C5FD, #60A5FA); }
+.avatar-7 { background: linear-gradient(135deg, #FCA5A5, #F87171); }
+.avatar-8 { background: linear-gradient(135deg, #A5F3FC, #22D3EE); }
+.avatar-9 { background: linear-gradient(135deg, #D9F99D, #86EFAC); }
+.avatar-10 { background: linear-gradient(135deg, #FDE68A, #FCD34D); }
+.avatar-11 { background: linear-gradient(135deg, #C7D2FE, #A5B4FC); }
+.avatar-12 { background: linear-gradient(135deg, #FBCFE8, #F9A8D4); }
+.artist-name {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-dark);
+  text-align: center;
+}
+.artist-major {
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ── Info ───────────────────────────────────────────────────────── */
+.info {
+  background: var(--bg-deep);
+  padding: 120px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.info::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(77,217,192,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(192,132,252,0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+.info-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.info-left .section-label { color: var(--rose); }
+.info-heading {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-bright);
+  margin-bottom: 40px;
+  line-height: 1.3;
+}
+.info-items {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.info-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.info-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.info-content {}
+.info-item-label {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.info-item-value {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--text-bright);
+  line-height: 1.6;
+}
+.info-item-sub {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--text-mid);
+  margin-top: 3px;
+  letter-spacing: 0.04em;
+}
+.info-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.info-card {
+  padding: 32px 36px;
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  border: 1px solid var(--border-dim);
+  backdrop-filter: blur(12px);
+}
+.info-card-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-bright);
+  margin-bottom: 12px;
+}
+.info-card-body {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  color: var(--text-mid);
+}
+.info-card.featured {
+  border-color: rgba(77,217,192,0.25);
+  background: linear-gradient(135deg, rgba(14,18,53,0.9) 0%, rgba(20,35,60,0.8) 100%);
+}
+.info-card.featured .info-card-title { color: var(--teal); }
+.opening-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 100px;
+  background: rgba(245,200,66,0.12);
+  border: 1px solid rgba(245,200,66,0.25);
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.opening-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.7); }
+}
+
+/* ── Footer ─────────────────────────────────────────────────────── */
+.footer {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-dim);
+  padding: 64px 48px 48px;
+}
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+.footer-brand {}
+.footer-logo {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-bright);
+  margin-bottom: 16px;
+}
+.footer-logo span { color: var(--teal); }
+.footer-tagline {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  max-width: 280px;
+}
+.footer-col-title {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+}
+.footer-links a {
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: var(--text-mid);
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--teal); }
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-dim);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-copy {
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+.footer-copy span { color: var(--text-mid); }
+.footer-school {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+/* ── Scroll-reveal utility ──────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ── Responsive ─────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .nav { padding: 0 32px; }
+  .nav-links { gap: 24px; }
+  .about-inner { grid-template-columns: 1fr; gap: 48px; }
+  .works-grid { grid-template-columns: repeat(2, 1fr); }
+  .artists-grid { grid-template-columns: repeat(4, 1fr); }
+  .info-inner { grid-template-columns: 1fr; gap: 48px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (max-width: 768px) {
+  .nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .about { padding: 80px 24px; }
+  .works { padding: 80px 24px; }
+  .works-grid { grid-template-columns: 1fr; }
+  .section-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .artists { padding: 80px 24px; }
+  .artists-grid { grid-template-columns: repeat(3, 1fr); }
+  .info { padding: 80px 24px; }
+  .footer { padding: 48px 24px 36px; }
+  .footer-top { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 480px) {
+  .artists-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-actions { flex-direction: column; align-items: center; }
+}
+
+/* ── Prefers reduced motion ─────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .hero-title-char { opacity: 1 !important; transform: none !important; }
+  .hero-eyebrow, .hero-title-sub, .hero-desc, .hero-actions, .hero-scroll { opacity: 1 !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
+
+/* ── Dark mode (already dark by default) ────────────────────────── */
+@media (prefers-color-scheme: light) {
+  /* The design intentionally stays dark — it's an art exhibition */
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav" id="nav" aria-label="主導覽">
+  <div class="nav-logo" contenteditable="true">藝境<span>無限</span></div>
+  <ul class="nav-links" role="list">
+    <li><a href="#about">關於展覽</a></li>
+    <li><a href="#works">精選作品</a></li>
+    <li><a href="#artists">參展學生</a></li>
+    <li><a href="#info">展覽資訊</a></li>
+  </ul>
+  <a href="#info" class="nav-cta">立即預約</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero" aria-labelledby="hero-title">
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <div class="hero-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow" contenteditable="true">2024 · 台北市立美術館 · 美術實驗班</p>
+    <h1 class="hero-title" id="hero-title" aria-label="藝境無限">
+      <span class="hero-title-char" style="animation-delay:0.5s">藝</span><span class="hero-title-char" style="animation-delay:0.65s">境</span><span class="hero-title-char" style="animation-delay:0.8s">無</span><span class="hero-title-char" style="animation-delay:0.95s">限</span>
+    </h1>
+    <p class="hero-title-sub" contenteditable="true">INFINITE ART REALM</p>
+    <p class="hero-desc" data-pretext="true" contenteditable="true">透過<em>多元創作</em>與<em>不同觀點</em>，展現學生的想法與想像，開啟屬於自己的藝術旅程。每一件作品都是一扇窗，通往那無邊無際的藝術世界。</p>
+    <div class="hero-actions">
+      <a href="#works" class="btn-primary">探索作品</a>
+      <a href="#info" class="btn-secondary">展覽詳情</a>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="hero-scroll-line"></div>
+    <span class="hero-scroll-text">Scroll</span>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about" aria-labelledby="about-heading">
+  <div class="sep" style="max-width:1100px;margin:0 auto 80px;" aria-hidden="true">
+    <div class="sep-line"></div><div class="sep-dot"></div><div class="sep-line"></div>
+  </div>
+  <div class="about-inner">
+    <div class="about-left">
+      <p class="about-label reveal">About Exhibition</p>
+      <h2 class="about-heading reveal reveal-delay-1" id="about-heading" contenteditable="true">藝術，是探索<strong>無限可能</strong>的旅程</h2>
+      <p class="about-body reveal reveal-delay-2" data-pretext="true" contenteditable="true">「藝境無限」是本屆美術實驗班學生四年學習與創作的集大成之作。在這裡，每一位學生透過自己獨特的視角，用油彩、版畫、數位藝術、裝置藝術等多元媒材，訴說著內心深處的故事。</p>
+      <p class="about-body reveal reveal-delay-3" data-pretext="true" contenteditable="true">這些作品不只是技術的展示，更是靈魂的叩問。當藝術成為語言，邊界便消失了，創作的可能性也因此變得真正無限。</p>
+    </div>
+    <div class="about-right">
+      <div class="about-stat reveal reveal-delay-2">
+        <div class="about-stat-num">12</div>
+        <div class="about-stat-label">位參展學生</div>
+      </div>
+      <div class="about-stat reveal reveal-delay-3">
+        <div class="about-stat-num">48</div>
+        <div class="about-stat-label">件展出作品</div>
+      </div>
+      <div class="about-quote reveal reveal-delay-4">
+        <p contenteditable="true">「藝術的價值不在於模仿，而在於創造一個他人從未見過的世界。」</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Works -->
+<section class="works" id="works" aria-labelledby="works-heading">
+  <div class="section-header">
+    <div>
+      <p class="section-label reveal">Featured Works</p>
+      <h2 class="section-title reveal reveal-delay-1" id="works-heading" contenteditable="true">精選展覽作品</h2>
+    </div>
+    <a href="#info" class="section-link reveal reveal-delay-2">查看全部作品 →</a>
+  </div>
+  <div class="works-grid">
+    <!-- Card 1 -->
+    <article class="work-card reveal">
+      <div class="work-artwork art-1" role="img" aria-label="靜寂中的喧囂 — 油彩作品">
+        <span class="work-badge">Oil Painting</span>
+      </div>
+      <div class="work-info">
+        <h3 class="work-title" contenteditable="true">靜寂中的喧囂</h3>
+        <p class="work-artist" contenteditable="true">林曉薇</p>
+        <p class="work-medium" contenteditable="true">油彩・150 × 120 cm・2024</p>
+      </div>
+    </article>
+    <!-- Card 2 -->
+    <article class="work-card reveal reveal-delay-1">
+      <div class="work-artwork art-2" role="img" aria-label="時間的碎片 — 複合媒材作品">
+        <span class="work-badge">Mixed Media</span>
+      </div>
+      <div class="work-info">
+        <h3 class="work-title" contenteditable="true">時間的碎片</h3>
+        <p class="work-artist" contenteditable="true">陳信宏</p>
+        <p class="work-medium" contenteditable="true">複合媒材・裝置・2024</p>
+      </div>
+    </article>
+    <!-- Card 3 -->
+    <article class="work-card reveal reveal-delay-2">
+      <div class="work-artwork art-3" role="img" aria-label="夢境邊緣 — 數位藝術作品">
+        <span class="work-badge">Digital Art</span>
+      </div>
+      <div class="work-info">
+        <h3 class="work-title" contenteditable="true">夢境邊緣</h3>
+        <p class="work-artist" contenteditable="true">張雅婷</p>
+        <p class="work-medium" contenteditable="true">數位藝術・無限版・2024</p>
+      </div>
+    </article>
+    <!-- Card 4 -->
+    <article class="work-card reveal reveal-delay-1">
+      <div class="work-artwork art-4" role="img" aria-label="聲音的形狀 — 雕塑作品">
+        <span class="work-badge">Sculpture</span>
+      </div>
+      <div class="work-info">
+        <h3 class="work-title" contenteditable="true">聲音的形狀</h3>
+        <p class="work-artist" contenteditable="true">王建明</p>
+        <p class="work-medium" contenteditable="true">鋁・鐵絲・壓克力・2024</p>
+      </div>
+    </article>
+    <!-- Card 5 -->
+    <article class="work-card reveal reveal-delay-2">
+      <div class="work-artwork art-5" role="img" aria-label="記憶拼圖 — 版畫作品">
+        <span class="work-badge">Printmaking</span>
+      </div>
+      <div class="work-info">
+        <h3 class="work-title" contenteditable="true">記憶拼圖</h3>
+        <p class="work-artist" contenteditable="true">吳欣怡</p>
+        <p class="work-medium" contenteditable="true">絹版印刷・12/30・2024</p>
+      </div>
+    </article>
+    <!-- Card 6 -->
+    <article class="work-card reveal reveal-delay-3">
+      <div class="work-artwork art-6" role="img" aria-label="流動的邊界 — 水彩作品">
+        <span class="work-badge">Watercolor</span>
+      </div>
+      <div class="work-info">
+        <h3 class="work-title" contenteditable="true">流動的邊界</h3>
+        <p class="work-artist" contenteditable="true">李承翰</p>
+        <p class="work-medium" contenteditable="true">水彩・90 × 60 cm・2024</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Artists -->
+<section class="artists" id="artists" aria-labelledby="artists-heading">
+  <div class="artists-inner">
+    <header class="artists-header">
+      <p class="artists-label reveal">Class of 2024</p>
+      <h2 class="artists-title reveal reveal-delay-1" id="artists-heading" contenteditable="true">參展學生</h2>
+      <p class="artists-subtitle reveal reveal-delay-2" data-pretext="true" contenteditable="true">十二位懷抱夢想的創作者，以各自不同的語言，共同書寫這一段藝術旅程。</p>
+    </header>
+    <div class="artists-grid">
+      <div class="artist-card reveal">
+        <div class="artist-avatar avatar-1" aria-hidden="true">林</div>
+        <div class="artist-name" contenteditable="true">林曉薇</div>
+        <div class="artist-major" contenteditable="true">油彩・版畫</div>
+      </div>
+      <div class="artist-card reveal reveal-delay-1">
+        <div class="artist-avatar avatar-2" aria-hidden="true">陳</div>
+        <div class="artist-name" contenteditable="true">陳信宏</div>
+        <div class="artist-major" contenteditable="true">裝置・複材</div>
+      </div>
+      <div class="artist-card reveal reveal-delay-2">
+        <div class="artist-avatar avatar-3" aria-hidden="true">張</div>
+        <div class="artist-name" contenteditable="true">張雅婷</div>
+        <div class="artist-major" contenteditable="true">數位藝術</div>
+      </div>
+      <div class="artist-card reveal reveal-delay-3">
+        <div class="artist-avatar avatar-4" aria-hidden="true">王</div>
+        <div class="artist-name" contenteditable="true">王建明</div>
+        <div class="artist-major" contenteditable="true">雕塑・金工</div>
+      </div>
+      <div class="artist-card reveal reveal-delay-4">
+        <div class="artist-avatar avatar-5" aria-hidden="true">吳</div>
+        <div class="artist-name" contenteditable="true">吳欣怡</div>
+        <div class="artist-major" contenteditable="true">版畫・水彩</div>
+      </div>
+      <div class="artist-card reveal reveal-delay-5">
+        <div class="artist-avatar avatar-6" aria-hidden="true">李</div>
+        <div class="artist-name" contenteditable="true">李承翰</div>
+        <div class="artist-major" contenteditable="true">水彩・素描</div>
+      </div>
+      <div class="artist-card reveal">
+        <div class="artist-avatar avatar-7" aria-hidden="true">黃</div>
+        <div class="artist-name" contenteditable="true">黃文傑</div>
+        <div class="artist-major" contenteditable="true">油彩・粉彩</div>
+      </div>
+      <div class="artist-card reveal reveal-delay-1">
+        <div class="artist-avatar avatar-8" aria-hidden="true">劉</div>
+        <div class="artist-name" contenteditable="true">劉美琳</div>
+        <div class="artist-major" contenteditable="true">陶藝・雕塑</div>
+      </div>
+      <div class="artist-card reveal reveal-delay-2">
+        <div class="artist-avatar avatar-9" aria-hidden="true">周</div>
+        <div class="artist-name" contenteditable="true">周天祥</div>
+        <div class="artist-major" contenteditable="true">攝影・影像</div>
+      </div>
+      <div class="artist-card reveal reveal-delay-3">
+        <div class="artist-avatar avatar-10" aria-hidden="true">許</div>
+        <div class="artist-name" contenteditable="true">許雅涵</div>
+        <div class="artist-major" contenteditable="true">複媒・裝置</div>
+      </div>
+      <div class="artist-card reveal reveal-delay-4">
+        <div class="artist-avatar avatar-11" aria-hidden="true">蔡</div>
+        <div class="artist-name" contenteditable="true">蔡明峰</div>
+        <div class="artist-major" contenteditable="true">版畫・書法</div>
+      </div>
+      <div class="artist-card reveal reveal-delay-5">
+        <div class="artist-avatar avatar-12" aria-hidden="true">謝</div>
+        <div class="artist-name" contenteditable="true">謝佳蓉</div>
+        <div class="artist-major" contenteditable="true">油彩・素描</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Info -->
+<section class="info" id="info" aria-labelledby="info-heading">
+  <div class="info-inner">
+    <div class="info-left">
+      <p class="section-label reveal">Exhibition Info</p>
+      <h2 class="info-heading reveal reveal-delay-1" id="info-heading" contenteditable="true">展覽時間<br>與地點</h2>
+      <div class="info-items">
+        <div class="info-item reveal reveal-delay-2">
+          <div class="info-icon" aria-hidden="true">📅</div>
+          <div class="info-content">
+            <p class="info-item-label">展覽日期</p>
+            <p class="info-item-value" contenteditable="true">2024年6月15日 — 6月30日</p>
+            <p class="info-item-sub" contenteditable="true">週二至週日 · 上午10:00 — 下午6:00</p>
+          </div>
+        </div>
+        <div class="info-item reveal reveal-delay-3">
+          <div class="info-icon" aria-hidden="true">📍</div>
+          <div class="info-content">
+            <p class="info-item-label">展覽地點</p>
+            <p class="info-item-value" contenteditable="true">台北市立美術館</p>
+            <p class="info-item-sub" contenteditable="true">第一展覽廳 · 台北市中山北路三段181號</p>
+          </div>
+        </div>
+        <div class="info-item reveal reveal-delay-4">
+          <div class="info-icon" aria-hidden="true">🎫</div>
+          <div class="info-content">
+            <p class="info-item-label">入場費用</p>
+            <p class="info-item-value" contenteditable="true">免費入場</p>
+            <p class="info-item-sub" contenteditable="true">歡迎各界朋友蒞臨欣賞</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="info-right">
+      <div class="info-card featured reveal reveal-delay-2">
+        <span class="opening-badge">Opening Event</span>
+        <h3 class="info-card-title" contenteditable="true">開幕茶會</h3>
+        <p class="info-card-body" contenteditable="true">2024年6月15日（星期六）<br>下午 3:00 — 5:00<br><br>歡迎親友、師長與藝術愛好者共同見證這一刻。開幕後將舉行學生導覽，與創作者面對面交流。</p>
+      </div>
+      <div class="info-card reveal reveal-delay-3">
+        <h3 class="info-card-title" contenteditable="true">藝術家導覽</h3>
+        <p class="info-card-body" contenteditable="true">每週六、日 下午 2:30<br>由參展學生親自帶領，深入了解每件作品背後的故事與創作過程。<br><br>名額有限，請於現場報名。</p>
+      </div>
+      <div class="info-card reveal reveal-delay-4">
+        <h3 class="info-card-title" contenteditable="true">展覽圖錄</h3>
+        <p class="info-card-body" contenteditable="true">限量精裝版展覽圖錄將於開幕當日發行，收錄全部48件作品及創作理念。現場購買可獲學生親筆簽名。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">藝境<span>無限</span></div>
+        <p class="footer-tagline" contenteditable="true">2024 美術實驗班畢業聯展<br>象徵藝術創作的無限可能，透過多元創作與不同觀點，開啟屬於自己的藝術旅程。</p>
+      </div>
+      <div>
+        <p class="footer-col-title">展覽資訊</p>
+        <ul class="footer-links">
+          <li><a href="#about">關於展覽</a></li>
+          <li><a href="#works">展覽作品</a></li>
+          <li><a href="#artists">參展學生</a></li>
+          <li><a href="#info">開放時間</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">聯絡我們</p>
+        <ul class="footer-links">
+          <li><a href="#">藝術班聯絡信箱</a></li>
+          <li><a href="#">展覽場地洽詢</a></li>
+          <li><a href="#">媒體採訪申請</a></li>
+          <li><a href="#">作品典藏洽詢</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 <span>藝境無限 美術實驗班畢業聯展</span>. All rights reserved.</p>
+      <p class="footer-school" contenteditable="true">台北市立某某高級中學 美術實驗班 第十七屆</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── Pretext (inlined vendor) ────────────────────────────────────────
+var x0=["BN","BN","BN","BN","BN","BN","BN","BN","BN","S","B","S","WS","B","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","B","B","B","S","WS","ON","ON","ET","ET","ET","ON","ON","ON","ON","ON","ON","CS","ON","CS","ON","EN","EN","EN","EN","EN","EN","EN","EN","EN","EN","ON","ON","ON","ON","ON","ON","ON","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","ON","ON","ON","ON","ON","ON","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","ON","ON","ON","ON","BN","BN","BN","BN","BN","BN","B","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","CS","ON","ET","ET","ET","ET","ON","ON","ON","ON","L","ON","ON","ON","ON","ON","ET","ET","EN","EN","ON","L","ON","ON","ON","EN","L","ON","ON","ON","ON","ON","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","ON","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","ON","L","L","L","L","L","L","L","L"],g0=["AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","CS","AL","ON","ON","NSM","NSM","NSM","NSM","NSM","NSM","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","AL","AL","AL","AL","AL","AL","AL","AN","AN","AN","AN","AN","AN","AN","AN","AN","AN","ET","AN","AN","AL","AL","AL","NSM","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","ON","NSM","NSM","NSM","NSM","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL"];function m0(O){if(O<=255)return x0[O];if(1424<=O&&O<=1524)return"R";if(1536<=O&&O<=1791)return g0[O&255];if(1792<=O&&O<=2220)return"AL";return"L"}function r0(O){let _=O.length;if(_===0)return null;let J=Array(_),Y=0;for(let V=0;V<_;V++){let $=m0(O.charCodeAt(V));if($==="R"||$==="AL"||$==="AN")Y++;J[V]=$}if(Y===0)return null;let X=_/Y<0.3?0:1,R=new Int8Array(_);for(let V=0;V<_;V++)R[V]=X;let Z=X&1?"R":"L",Q=Z,f=Q;for(let V=0;V<_;V++)if(J[V]==="NSM")J[V]=f;else f=J[V];f=Q;for(let V=0;V<_;V++){let $=J[V];if($==="EN")J[V]=f==="AL"?"AN":"EN";else if($==="R"||$==="L"||$==="AL")f=$}for(let V=0;V<_;V++)if(J[V]==="AL")J[V]="R";for(let V=1;V<_-1;V++){if(J[V]==="ES"&&J[V-1]==="EN"&&J[V+1]==="EN")J[V]="EN";if(J[V]==="CS"&&(J[V-1]==="EN"||J[V-1]==="AN")&&J[V+1]===J[V-1])J[V]=J[V-1]}for(let V=0;V<_;V++){if(J[V]!=="EN")continue;let $;for($=V-1;$>=0&&J[$]==="ET";$--)J[$]="EN";for($=V+1;$<_&&J[$]==="ET";$++)J[$]="EN"}for(let V=0;V<_;V++){let $=J[V];if($==="WS"||$==="ES"||$==="ET"||$==="CS")J[V]="ON"}f=Q;for(let V=0;V<_;V++){let $=J[V];if($==="EN")J[V]=f==="L"?"L":"EN";else if($==="R"||$==="L")f=$}for(let V=0;V<_;V++){if(J[V]!=="ON")continue;let $=V+1;while($<_&&J[$]==="ON")$++;let u=V>0?J[V-1]:Q,q=$<_?J[$]:Q,D=u!=="L"?"R":"L";if(D===(q!=="L"?"R":"L"))for(let K=V;K<$;K++)J[K]=D;V=$-1}for(let V=0;V<_;V++)if(J[V]==="ON")J[V]=Z;for(let V=0;V<_;V++){let $=J[V];if((R[V]&1)===0){if($==="R")R[V]++;else if($==="AN"||$==="EN")R[V]+=2}else if($==="L"||$==="AN"||$==="EN")R[V]++}return R}function u0(O,_){let J=r0(O);if(J===null)return null;let Y=new Int8Array(_.length);for(let X=0;X<_.length;X++)Y[X]=J[_[X]];return Y}var a0=/[ \t\n\r\f]+/g,s0=/[\t\n\r\f]| {2,}|^ | $/;function d0(O){let _=O??"normal";return _==="pre-wrap"?{mode:_,preserveOrdinarySpaces:!0,preserveHardBreaks:!0}:{mode:_,preserveOrdinarySpaces:!1,preserveHardBreaks:!1}}function i0(O){if(!s0.test(O))return O;let _=O.replace(a0," ");if(_.charCodeAt(0)===32)_=_.slice(1);if(_.length>0&&_.charCodeAt(_.length-1)===32)_=_.slice(0,-1);return _}function t0(O){if(!/[\r\f]/.test(O))return O.replace(/\r\n/g,"\n");return O.replace(/\r\n/g,"\n").replace(/[\r\f]/g,"\n")}var d=null,V0;function n0(){if(d===null)d=new Intl.Segmenter(V0,{granularity:"word"});return d}function z0(){d=null}function j0(O){let _=O&&O.length>0?O:void 0;if(V0===_)return;V0=_,d=null}var e0=/\p{Script=Arabic}/u,O0=/\p{M}/u,b0=/\p{Nd}/u;function X0(O){return e0.test(O)}function p(O){for(let _ of O){let J=_.codePointAt(0);if(J>=19968&&J<=40959||J>=13312&&J<=19903||J>=131072&&J<=173791||J>=173824&&J<=177983||J>=177984&&J<=178207||J>=178208&&J<=183983||J>=183984&&J<=191471||J>=196608&&J<=201551||J>=63744&&J<=64255||J>=194560&&J<=195103||J>=12288&&J<=12351||J>=12352&&J<=12447||J>=12448&&J<=12543||J>=44032&&J<=55215||J>=65280&&J<=65519)return!0}return!1}var $0=new Set(["，","．","！","：","；","？","、","。","・","）","〕","〉","》","」","』","】","〗","〙","〛","ー","々","〻","ゝ","ゞ","ヽ","ヾ"]),i=new Set(['"',"(","[","{","“","'","«","‹","（","〔","〈","《","「","『","【","〖","〘","〚"]),Q0=new Set(["'","'"]),r=new Set([".",",","!","?",":",";","،","؛","؟","।","॥","၊","။","၌","၍","၏",")","]","}","%",'"',"”","'","»","›","…"]),OO=new Set([":",".","،","؛"]),_O=new Set(["၏"]),JO=new Set(["”","'","»","›","」","』","】","》","〉","〕","）"]);function RO(O){if(q0(O))return!0;let _=!1;for(let J of O){if(r.has(J)){_=!0;continue}if(_&&O0.test(J))continue;return!1}return _}function VO(O){for(let _ of O)if(!$0.has(_)&&!r.has(_))return!1;return O.length>0}function XO(O){if(q0(O))return!0;for(let _ of O)if(!i.has(_)&&!Q0.has(_)&&!O0.test(_))return!1;return O.length>0}function q0(O){let _=!1;for(let J of O){if(J==="\\"||O0.test(J))continue;if(i.has(J)||r.has(J)||Q0.has(J)){_=!0;continue}return!1}return _}function YO(O){let _=Array.from(O),J=_.length;while(J>0){let Y=_[J-1];if(O0.test(Y)){J--;continue}if(i.has(Y)||Q0.has(Y)){J--;continue}break}if(J<=0||J===_.length)return null;return{head:_.slice(0,J).join(""),tail:_.slice(J).join("")}}function ZO(O,_){if(O.length===0)return!1;for(let J of O)if(J!==_)return!1;return!0}function $O(O){if(!X0(O)||O.length===0)return!1;return OO.has(O[O.length-1])}function QO(O){if(O.length===0)return!1;return _O.has(O[O.length-1])}function qO(O){if(O.length<2||O[0]!==" ")return null;let _=O.slice(1);if(/^\p{M}+$/u.test(_))return{space:" ",marks:_};return null}function D0(O){for(let _=O.length-1;_>=0;_--){let J=O[_];if(JO.has(J))return!0;if(!r.has(J))return!1}return!1}function DO(O,_){if(_.preserveOrdinarySpaces||_.preserveHardBreaks){if(O===" ")return"preserved-space";if(O==="\t")return"tab";if(_.preserveHardBreaks&&O==="\n")return"hard-break"}if(O===" ")return"space";if(O===" "||O===" "||O==="⁠"||O==="﻿")return"glue";if(O==="​")return"zero-width-break";if(O==="­")return"soft-hyphen";return"text"}function NO(O,_,J,Y){let X=[],R=null,Z="",Q=J,f=!1,V=0;for(let $ of O){let u=DO($,Y),q=u==="text"&&_;if(R!==null&&u===R&&q===f){Z+=$,V+=$.length;continue}if(R!==null)X.push({text:Z,isWordLike:f,kind:R,start:Q});R=u,Z=$,Q=J+V,f=q,V+=$.length}if(R!==null)X.push({text:Z,isWordLike:f,kind:R,start:Q});return X}function Y0(O){return O==="space"||O==="preserved-space"||O==="zero-width-break"||O==="hard-break"}var fO=/^[A-Za-z][A-Za-z0-9+.-]*:$/;function HO(O,_){let J=O.texts[_];if(J.startsWith("www."))return!0;return fO.test(J)&&_+1<O.len&&O.kinds[_+1]==="text"&&O.texts[_+1]==="//"}function UO(O){return O.includes("?")&&(O.includes("://")||O.startsWith("www."))}function MO(O){let _=O.texts.slice(),J=O.isWordLike.slice(),Y=O.kinds.slice(),X=O.starts.slice();for(let Z=0;Z<O.len;Z++){if(Y[Z]!=="text"||!HO(O,Z))continue;let Q=Z+1;while(Q<O.len&&!Y0(Y[Q])){_[Z]+=_[Q],J[Z]=!0;let f=_[Q].includes("?");if(Y[Q]="text",_[Q]="",Q++,f)break}}let R=0;for(let Z=0;Z<_.length;Z++){let Q=_[Z];if(Q.length===0)continue;if(R!==Z)_[R]=Q,J[R]=J[Z],Y[R]=Y[Z],X[R]=X[Z];R++}return _.length=R,J.length=R,Y.length=R,X.length=R,{len:R,texts:_,isWordLike:J,kinds:Y,starts:X}}function CO(O){let _=[],J=[],Y=[],X=[];for(let R=0;R<O.len;R++){let Z=O.texts[R];if(_.push(Z),J.push(O.isWordLike[R]),Y.push(O.kinds[R]),X.push(O.starts[R]),!UO(Z))continue;let Q=R+1;if(Q>=O.len||Y0(O.kinds[Q]))continue;let f="",V=O.starts[Q],$=Q;while($<O.len&&!Y0(O.kinds[$]))f+=O.texts[$],$++;if(f.length>0)_.push(f),J.push(!0),Y.push("text"),X.push(V),R=$-1}return{len:_.length,texts:_,isWordLike:J,kinds:Y,starts:X}}var FO=new Set([":","-","/","×",",",".","+","–","—"]),K0=/^[A-Za-z0-9_]+[,:;]*$/,vO=/[,:;]+$/;function E0(O){for(let _ of O)if(b0.test(_))return!0;return!1}function Z0(O){if(O.length===0)return!1;for(let _ of O){if(b0.test(_)||FO.has(_))continue;return!1}return!0}function uO(O){let _=[],J=[],Y=[],X=[];for(let R=0;R<O.len;R++){let Z=O.texts[R],Q=O.kinds[R];if(Q==="text"&&Z0(Z)&&E0(Z)){let f=Z,V=R+1;while(V<O.len&&O.kinds[V]==="text"&&Z0(O.texts[V]))f+=O.texts[V],V++;_.push(f),J.push(!0),Y.push("text"),X.push(O.starts[R]),R=V-1;continue}_.push(Z),J.push(O.isWordLike[R]),Y.push(Q),X.push(O.starts[R])}return{len:_.length,texts:_,isWordLike:J,kinds:Y,starts:X}}function KO(O){let _=[],J=[],Y=[],X=[];for(let R=0;R<O.len;R++){let Z=O.texts[R],Q=O.kinds[R],f=O.isWordLike[R];if(Q==="text"&&f&&K0.test(Z)){let V=Z,$=R+1;while(vO.test(V)&&$<O.len&&O.kinds[$]==="text"&&O.isWordLike[$]&&K0.test(O.texts[$]))V+=O.texts[$],$++;_.push(V),J.push(!0),Y.push("text"),X.push(O.starts[R]),R=$-1;continue}_.push(Z),J.push(f),Y.push(Q),X.push(O.starts[R])}return{len:_.length,texts:_,isWordLike:J,kinds:Y,starts:X}}function zO(O){let _=[],J=[],Y=[],X=[];for(let R=0;R<O.len;R++){let Z=O.texts[R];if(O.kinds[R]==="text"&&Z.includes("-")){let Q=Z.split("-"),f=Q.length>1;for(let V=0;V<Q.length;V++){let $=Q[V];if(!f)break;if($.length===0||!E0($)||!Z0($))f=!1}if(f){let V=0;for(let $=0;$<Q.length;$++){let u=Q[$],q=$<Q.length-1?`${u}-`:u;_.push(q),J.push(!0),Y.push("text"),X.push(O.starts[R]+V),V+=q.length}continue}}_.push(Z),J.push(O.isWordLike[R]),Y.push(O.kinds[R]),X.push(O.starts[R])}return{len:_.length,texts:_,isWordLike:J,kinds:Y,starts:X}}function jO(O){let _=[],J=[],Y=[],X=[],R=0;while(R<O.len){let Z=O.texts[R],Q=O.isWordLike[R],f=O.kinds[R],V=O.starts[R];if(f==="glue"){let $=Z,u=V;R++;while(R<O.len&&O.kinds[R]==="glue")$+=O.texts[R],R++;if(R<O.len&&O.kinds[R]==="text")Z=$+O.texts[R],Q=O.isWordLike[R],f="text",V=u,R++;else{_.push($),J.push(!1),Y.push("glue"),X.push(u);continue}}else R++;if(f==="text")while(R<O.len&&O.kinds[R]==="glue"){let $="";while(R<O.len&&O.kinds[R]==="glue")$+=O.texts[R],R++;if(R<O.len&&O.kinds[R]==="text"){Z+=$+O.texts[R],Q=Q||O.isWordLike[R],R++;continue}Z+=$}_.push(Z),J.push(Q),Y.push(f),X.push(V)}return{len:_.length,texts:_,isWordLike:J,kinds:Y,starts:X}}function bO(O){let _=O.texts.slice(),J=O.isWordLike.slice(),Y=O.kinds.slice(),X=O.starts.slice();for(let R=0;R<_.length-1;R++){if(Y[R]!=="text"||Y[R+1]!=="text")continue;if(!p(_[R])||!p(_[R+1]))continue;let Z=YO(_[R]);if(Z===null)continue;_[R]=Z.head,_[R+1]=Z.tail+_[R+1],X[R+1]=X[R]+Z.head.length}return{len:_.length,texts:_,isWordLike:J,kinds:Y,starts:X}}function EO(O,_,J){let Y=n0(),X=0,R=[],Z=[],Q=[],f=[];for(let q of Y.segment(O))for(let D of NO(q.segment,q.isWordLike??!1,q.index,J)){let b=D.kind==="text";if(_.carryCJKAfterClosingQuote&&b&&X>0&&Q[X-1]==="text"&&p(D.text)&&p(R[X-1])&&D0(R[X-1]))R[X-1]+=D.text,Z[X-1]=Z[X-1]||D.isWordLike;else if(b&&X>0&&Q[X-1]==="text"&&VO(D.text)&&p(R[X-1]))R[X-1]+=D.text,Z[X-1]=Z[X-1]||D.isWordLike;else if(b&&X>0&&Q[X-1]==="text"&&QO(R[X-1]))R[X-1]+=D.text,Z[X-1]=Z[X-1]||D.isWordLike;else if(b&&X>0&&Q[X-1]==="text"&&D.isWordLike&&X0(D.text)&&$O(R[X-1]))R[X-1]+=D.text,Z[X-1]=!0;else if(b&&!D.isWordLike&&X>0&&Q[X-1]==="text"&&D.text.length===1&&D.text!=="-"&&D.text!=="—"&&ZO(R[X-1],D.text))R[X-1]+=D.text;else if(b&&!D.isWordLike&&X>0&&Q[X-1]==="text"&&(RO(D.text)||D.text==="-"&&Z[X-1]))R[X-1]+=D.text;else R[X]=D.text,Z[X]=D.isWordLike,Q[X]=D.kind,f[X]=D.start,X++}for(let q=1;q<X;q++)if(Q[q]==="text"&&!Z[q]&&q0(R[q])&&Q[q-1]==="text")R[q-1]+=R[q],Z[q-1]=Z[q-1]||Z[q],R[q]="";for(let q=X-2;q>=0;q--)if(Q[q]==="text"&&!Z[q]&&XO(R[q])){let D=q+1;while(D<X&&R[D]==="")D++;if(D<X&&Q[D]==="text")R[D]=R[q]+R[D],f[D]=f[q],R[q]=""}let V=0;for(let q=0;q<X;q++){let D=R[q];if(D.length===0)continue;if(V!==q)R[V]=D,Z[V]=Z[q],Q[V]=Q[q],f[V]=f[q];V++}R.length=V,Z.length=V,Q.length=V,f.length=V;let $=jO({len:V,texts:R,isWordLike:Z,kinds:Q,starts:f}),$u=bO(KO(zO(uO(CO(MO($))))));for(let q=0;q<$u.len-1;q++){let D=qO($u.texts[q]);if(D===null)continue;if($u.kinds[q]!=="space"&&$u.kinds[q]!=="preserved-space"||$u.kinds[q+1]!=="text"||!X0($u.texts[q+1]))continue;$u.texts[q]=D.space,$u.isWordLike[q]=!1,$u.kinds[q]=$u.kinds[q]==="preserved-space"?"preserved-space":"space",$u.texts[q+1]=D.marks+$u.texts[q+1],$u.starts[q+1]=$u.starts[q]+D.space.length}return $u}function GO(O,_){if(O.len===0)return[];if(!_.preserveHardBreaks)return[{startSegmentIndex:0,endSegmentIndex:O.len,consumedEndSegmentIndex:O.len}];let J=[],Y=0;for(let X=0;X<O.len;X++){if(O.kinds[X]!=="hard-break")continue;J.push({startSegmentIndex:Y,endSegmentIndex:X,consumedEndSegmentIndex:X+1}),Y=X+1}if(Y<O.len)J.push({startSegmentIndex:Y,endSegmentIndex:O.len,consumedEndSegmentIndex:O.len});return J}function N0(O,_,J="normal"){let Y=d0(J),X=Y.mode==="pre-wrap"?t0(O):i0(O);if(X.length===0)return{normalized:X,chunks:[],len:0,texts:[],isWordLike:[],kinds:[],starts:[]};let R=EO(X,_,Y);return{normalized:X,chunks:GO(R,Y),...R}}var a=null,f0=new Map,s=null,PO=/\p{Emoji_Presentation}/u,AO=/[\p{Emoji_Presentation}\p{Extended_Pictographic}\p{Regional_Indicator}️⃣]/u,_0=null,H0=new Map;function U0(){if(a!==null)return a;if(typeof OffscreenCanvas<"u")return a=new OffscreenCanvas(1,1).getContext("2d"),a;if(typeof document<"u")return a=document.createElement("canvas").getContext("2d"),a;throw Error("Text measurement requires OffscreenCanvas or a DOM canvas context.")}function BO(O){let _=f0.get(O);if(!_)_=new Map,f0.set(O,_);return _}function x(O,_){let J=_.get(O);if(J===void 0)J={width:U0().measureText(O).width,containsCJK:p(O)},_.set(O,J);return J}function h(){if(s!==null)return s;if(typeof navigator>"u")return s={lineFitEpsilon:0.005,carryCJKAfterClosingQuote:!1,preferPrefixWidthsForBreakableRuns:!1,preferEarlySoftHyphenBreak:!1},s;let O=navigator.userAgent,J=navigator.vendor==="Apple Computer, Inc."&&O.includes("Safari/")&&!O.includes("Chrome/")&&!O.includes("Chromium/")&&!O.includes("CriOS/")&&!O.includes("FxiOS/")&&!O.includes("EdgiOS/"),Y=O.includes("Chrome/")||O.includes("Chromium/")||O.includes("CriOS/")||O.includes("Edg/");return s={lineFitEpsilon:J?0.015625:0.005,carryCJKAfterClosingQuote:Y,preferPrefixWidthsForBreakableRuns:J,preferEarlySoftHyphenBreak:J},s}function TO(O){let _=O.match(/(\d+(?:\.\d+)?)\s*px/);return _?parseFloat(_[1]):16}function M0(){if(_0===null)_0=new Intl.Segmenter(void 0,{granularity:"grapheme"});return _0}function wO(O){return PO.test(O)||O.includes("️")}function G0(O){return AO.test(O)}function yO(O,_){let J=H0.get(O);if(J!==void 0)return J;let Y=U0();Y.font=O;let X=Y.measureText("😀").width;if(J=0,X>_+0.5&&typeof document<"u"&&document.body!==null){let R=document.createElement("span");R.style.font=O,R.style.display="inline-block",R.style.visibility="hidden",R.style.position="absolute",R.textContent="😀",document.body.appendChild(R);let Z=R.getBoundingClientRect().width;if(document.body.removeChild(R),X-Z>0.5)J=X-Z}return H0.set(O,J),J}function LO(O){let _=0,J=M0();for(let Y of J.segment(O))if(wO(Y.segment))_++;return _}function WO(O,_){if(_.emojiCount===void 0)_.emojiCount=LO(O);return _.emojiCount}function g(O,_,J){if(J===0)return _.width;return _.width-WO(O,_)*J}function P0(O,_,J,Y){if(_.graphemeWidths!==void 0)return _.graphemeWidths;let X=[],R=M0();for(let Z of R.segment(O)){let Q=x(Z.segment,J);X.push(g(Z.segment,Q,Y))}return _.graphemeWidths=X.length>1?X:null,_.graphemeWidths}function A0(O,_,J,Y){if(_.graphemePrefixWidths!==void 0)return _.graphemePrefixWidths;let X=[],R=M0(),Z="";for(let Q of R.segment(O)){Z+=Q.segment;let f=x(Z,J);X.push(g(Z,f,Y))}return _.graphemePrefixWidths=X.length>1?X:null,_.graphemePrefixWidths}function B0(O,_){let J=U0();J.font=O;let Y=BO(O),X=TO(O),R=_?yO(O,X):0;return{cache:Y,fontSize:X,emojiCorrection:R}}function T0(){f0.clear(),H0.clear(),_0=null}function m(O){return O==="space"||O==="preserved-space"||O==="tab"||O==="zero-width-break"||O==="soft-hyphen"}function SO(O){return O==="space"}function w0(O,_){if(_<=0)return 0;let J=O%_;if(Math.abs(J)<=0.000001)return _;return _-J}function t(O,_,J,Y){if(!Y||_===null)return O[J];return _[J]-(J>0?_[J-1]:0)}function y0(O,_,J,Y,X,R){let Z=0,Q=_;while(Z<O.length){let f=R?_+O[Z]:Q+O[Z];if((Z+1<O.length?f+X:f)>J+Y)break;Q=f,Z++}return{fitCount:Z,fittedWidth:Q}}function L0(O,_){for(let J=0;J<O.chunks.length;J++){let Y=O.chunks[J];if(_<Y.consumedEndSegmentIndex)return J}return-1}function kO(O,_){let{segmentIndex:J,graphemeIndex:Y}=_;if(J>=O.widths.length)return null;if(Y>0)return _;let X=L0(O,J);if(X<0)return null;let R=O.chunks[X];if(R.startSegmentIndex===R.endSegmentIndex&&J===R.startSegmentIndex)return{segmentIndex:J,graphemeIndex:0};if(J<R.startSegmentIndex)J=R.startSegmentIndex;while(J<R.endSegmentIndex){let Z=O.kinds[J];if(Z!=="space"&&Z!=="zero-width-break"&&Z!=="soft-hyphen")return{segmentIndex:J,graphemeIndex:0};J++}if(R.consumedEndSegmentIndex>=O.widths.length)return null;return{segmentIndex:R.consumedEndSegmentIndex,graphemeIndex:0}}function W0(O,_){if(O.simpleLineWalkFastPath)return IO(O,_);return J0(O,_)}function IO(O,_){let{widths:J,kinds:Y,breakableWidths:X,breakablePrefixWidths:R}=O;if(J.length===0)return 0;let Z=h(),Q=Z.lineFitEpsilon,f=0,V=0,$=!1;function u(q){let D=J[q];if(D>_&&X[q]!==null){let b=X[q],K=R[q]??null;V=0;for(let j=0;j<b.length;j++){let B=t(b,K,j,Z.preferPrefixWidthsForBreakableRuns);if(V>0&&V+B>_+Q)f++,V=B;else{if(V===0)f++;V+=B}}}else V=D,f++;$=!0}for(let q=0;q<J.length;q++){let D=J[q],b=Y[q];if(!$){u(q);continue}let K=V+D;if(K>_+Q){if(SO(b))continue;V=0,$=!1,u(q);continue}V=K}if(!$)return f+1;return f}function cO(O,_,J){let{widths:Y,kinds:X,breakableWidths:R,breakablePrefixWidths:Z}=O;if(Y.length===0)return 0;let Q=h(),f=Q.lineFitEpsilon,V=0,$=0,u=!1,q=0,D=0,b=0,K=0,j=-1,B=0;function k(){j=-1,B=0}function y(H=b,z=K,W=$){V++,J?.({startSegmentIndex:q,startGraphemeIndex:D,endSegmentIndex:H,endGraphemeIndex:z,width:W}),$=0,u=!1,k()}function A(H,z){u=!0,q=H,D=0,b=H+1,K=0,$=z}function T_fn(H,z,W){u=!0,q=H,D=z,b=H,K=z+1,$=W}function L(H,z){if(!u){A(H,z);return}$+=z,b=H+1,K=0}function C(H,z){if(!m(X[H]))return;j=H+1,B=$-z}function F(H){Pe(H,0)}function Pe(H,z){let W=R[H],c=Z[H]??null;for(let I=z;I<W.length;I++){let o=t(W,c,I,Q.preferPrefixWidthsForBreakableRuns);if(!u){T_fn(H,I,o);continue}if($+o>_+f)y(),T_fn(H,I,o);else $+=o,b=H,K=I+1}if(u&&b===H&&K===W.length)b=H+1,K=0}let E=0;while(E<Y.length){let H=Y[E],z=X[E];if(!u){if(H>_&&R[E]!==null)F(E);else A(E,H);C(E,H),E++;continue}if($+H>_+f){if(m(z)){L(E,H),y(E+1,0,$-H),E++;continue}if(j>=0){y(j,0,B);continue}if(H>_&&R[E]!==null){y(),F(E),E++;continue}y();continue}L(E,H),C(E,H),E++}if(u)y();return V}function J0(O,_,J){if(O.simpleLineWalkFastPath)return cO(O,_,J);let{widths:Y,lineEndFitAdvances:X,lineEndPaintAdvances:R,kinds:Z,breakableWidths:Q,breakablePrefixWidths:f,discretionaryHyphenWidth:V,tabStopAdvance:$,chunks:u}=O;if(Y.length===0||u.length===0)return 0;let q=h(),D=q.lineFitEpsilon,b=0,K=0,j=!1,B=0,k=0,y=0,A=0,T=-1,L=0,C=0,F_v=null;function P_fn(){T=-1,L=0,C=0,F_v=null}function E_fn(N=y,M=A,v=K){b++,J?.({startSegmentIndex:B,startGraphemeIndex:k,endSegmentIndex:N,endGraphemeIndex:M,width:v}),K=0,j=!1,P_fn()}function H_fn(N,M){j=!0,B=N,k=0,y=N+1,A=0,K=M}function z_fn(N,M,v){j=!0,B=N,k=M,y=N,A=M+1,K=v}function W_fn(N,M){if(!j){H_fn(N,M);return}K+=M,y=N+1,A=0}function c_fn(N,M){if(!m(Z[N]))return;let v=Z[N]==="tab"?0:X[N],w=Z[N]==="tab"?M:R[N];T=N+1,L=K-M+v,C=K-M+w,F_v=Z[N]}function I_fn(N){o_fn(N,0)}function o_fn(N,M){let v=Q[N],w=f[N]??null;for(let G=M;G<v.length;G++){let l=t(v,w,G,q.preferPrefixWidthsForBreakableRuns);if(!j){z_fn(N,G,l);continue}if(K+l>_+D)E_fn(),z_fn(N,G,l);else K+=l,y=N,A=G+1}if(j&&y===N&&A===v.length)y=N+1,A=0}function S_fn(N){if(F_v!=="soft-hyphen")return!1;let M=Q[N];if(M===null)return!1;let v=q.preferPrefixWidthsForBreakableRuns?f[N]??M:M,w=v!==M,{fitCount:G,fittedWidth:l}=y0(v,K,_,D,V,w);if(G===0)return!1;if(K=l,y=N,A=G,P_fn(),G===M.length)return y=N+1,A=0,!0;return E_fn(N,G,l+V),o_fn(N,G),!0}function U_fn(N){b++,J?.({startSegmentIndex:N.startSegmentIndex,startGraphemeIndex:0,endSegmentIndex:N.consumedEndSegmentIndex,endGraphemeIndex:0,width:0}),P_fn()}for(let N=0;N<u.length;N++){let M=u[N];if(M.startSegmentIndex===M.endSegmentIndex){U_fn(M);continue}j=!1,K=0,B=M.startSegmentIndex,k=0,y=M.startSegmentIndex,A=0,P_fn();let v=M.startSegmentIndex;while(v<M.endSegmentIndex){let w=Z[v],G=w==="tab"?w0(K,$):Y[v];if(w==="soft-hyphen"){if(j)y=v+1,A=0,T=v+1,L=K+V,C=K+V,F_v=w;v++;continue}if(!j){if(G>_&&Q[v]!==null)I_fn(v);else H_fn(v,G);c_fn(v,G),v++;continue}if(K+G>_+D){let n=K+(w==="tab"?0:X[v]),e=K+(w==="tab"?G:R[v]);if(F_v==="soft-hyphen"&&q.preferEarlySoftHyphenBreak&&L<=_+D){E_fn(T,0,C);continue}if(F_v==="soft-hyphen"&&S_fn(v)){v++;continue}if(m(w)&&n<=_+D){W_fn(v,G),E_fn(v+1,0,e),v++;continue}if(T>=0&&L<=_+D){E_fn(T,0,C);continue}if(G>_&&Q[v]!==null){E_fn(),I_fn(v),v++;continue}E_fn();continue}W_fn(v,G),c_fn(v,G),v++}if(j){let w=T===M.consumedEndSegmentIndex?C:K;E_fn(M.consumedEndSegmentIndex,0,w)}}return b}function S0(O,_,J){let Y=kO(O,_);if(Y===null)return null;if(O.simpleLineWalkFastPath)return oO(O,Y,J);let X=L0(O,Y.segmentIndex);if(X<0)return null;let R=O.chunks[X];if(R.startSegmentIndex===R.endSegmentIndex)return{startSegmentIndex:R.startSegmentIndex,startGraphemeIndex:0,endSegmentIndex:R.consumedEndSegmentIndex,endGraphemeIndex:0,width:0};let{widths:Z,lineEndFitAdvances:Q,lineEndPaintAdvances:f,kinds:V,breakableWidths:$,breakablePrefixWidths:u,discretionaryHyphenWidth:q,tabStopAdvance:D}=O,b=h(),K=b.lineFitEpsilon,j=0,B=!1,k=Y.segmentIndex,y=Y.graphemeIndex,A=k,T=y,L=-1,C=0,F2=0,P2=null;function E2(){L=-1,C=0,F2=0,P2=null}function H2(U=A,N=T,M=j){if(!B)return null;return{startSegmentIndex:k,startGraphemeIndex:y,endSegmentIndex:U,endGraphemeIndex:N,width:M}}function z2(U,N){B=!0,A=U+1,T=0,j=N}function W2(U,N,M){B=!0,A=U,T=N+1,j=M}function c2(U,N){if(!j){z2(U,N);return}j+=N,A=U+1,T=0}function I2(U,N){if(!m(V[U]))return;let M=V[U]==="tab"?0:Q[U],v=V[U]==="tab"?N:f[U];L=U+1,C=j-N+M,F2=j-N+v,P2=V[U]}function o2(U,N){let M=$[U],v=u[U]??null;for(let w=N;w<M.length;w++){let G=t(M,v,w,b.preferPrefixWidthsForBreakableRuns);if(!B){W2(U,w,G);continue}if(j+G>J+K)return H2();j+=G,A=U,T=w+1}if(B&&A===U&&T===M.length)A=U+1,T=0;return null}function S2(U){if(P2!=="soft-hyphen"||L<0)return null;let N=$[U]??null;if(N!==null){let M=b.preferPrefixWidthsForBreakableRuns?u[U]??N:N,v=M!==N,{fitCount:w,fittedWidth:G}=y0(M,j,J,K,q,v);if(w===N.length)return j=G,A=U+1,T=0,E2(),null;if(w>0)return H2(U,w,G+q)}if(C<=J+K)return H2(L,0,F2);return null}for(let U=Y.segmentIndex;U<R.endSegmentIndex;U++){let N=V[U],M=U===Y.segmentIndex?Y.graphemeIndex:0,v=N==="tab"?w0(j,D):Z[U];if(N==="soft-hyphen"&&M===0){if(B)A=U+1,T=0,L=U+1,C=j+q,F2=j+q,P2=N;continue}if(!B){if(M>0){let G=o2(U,M);if(G!==null)return G}else if(v>J&&$[U]!==null){let G=o2(U,0);if(G!==null)return G}else z2(U,v);I2(U,v);continue}if(j+v>J+K){let G=j+(N==="tab"?0:Q[U]),l=j+(N==="tab"?v:f[U]);if(P2==="soft-hyphen"&&b.preferEarlySoftHyphenBreak&&C<=J+K)return H2(L,0,F2);let n=S2(U);if(n!==null)return n;if(m(N)&&G<=J+K)return c2(U,v),H2(U+1,0,l);if(L>=0&&C<=J+K)return H2(L,0,F2);if(v>J&&$[U]!==null){let e=H2();if(e!==null)return e;let v0=o2(U,0);if(v0!==null)return v0}return H2()}c2(U,v),I2(U,v)}if(L===R.consumedEndSegmentIndex&&T===0)return H2(R.consumedEndSegmentIndex,0,F2);return H2(R.consumedEndSegmentIndex,0,j)}function oO(O,_,J){let{widths:Y,kinds:X,breakableWidths:R,breakablePrefixWidths:Z}=O,Q=h(),f=Q.lineFitEpsilon,V=0,$=!1,u=_.segmentIndex,q=_.graphemeIndex,D=u,b=q,K=-1,j=0;function B_fn(C=D,F=b,P=V){if(!$)return null;return{startSegmentIndex:u,startGraphemeIndex:q,endSegmentIndex:C,endGraphemeIndex:F,width:P}}function k_fn(C,F){$=!0,D=C+1,b=0,V=F}function y_fn(C,F,P){$=!0,D=C,b=F+1,V=P}function A_fn(C,F){if(!$){k_fn(C,F);return}V+=F,D=C+1,b=0}function T_fn2(C,F){if(!m(X[C]))return;K=C+1,j=V-F}function L_fn(C,F){let P=R[C],E=Z[C]??null;for(let H=F;H<P.length;H++){let z=t(P,E,H,Q.preferPrefixWidthsForBreakableRuns);if(!$){y_fn(C,H,z);continue}if(V+z>J+f)return B_fn();V+=z,D=C,b=H+1}if($&&D===C&&b===P.length)D=C+1,b=0;return null}for(let C=_.segmentIndex;C<Y.length;C++){let F=Y[C],P=X[C],E=C===_.segmentIndex?_.graphemeIndex:0;if(!$){if(E>0){let z=L_fn(C,E);if(z!==null)return z}else if(F>J&&R[C]!==null){let z=L_fn(C,0);if(z!==null)return z}else k_fn(C,F);T_fn2(C,F);continue}if(V+F>J+f){if(m(P))return A_fn(C,F),B_fn(C+1,0,V-F);if(K>=0)return B_fn(K,0,j);if(F>J&&R[C]!==null){let z=B_fn();if(z!==null)return z;let W=L_fn(C,0);if(W!==null)return W}return B_fn()}A_fn(C,F),T_fn2(C,F)}return B_fn()}
+// Expose as module-like globals
+const __pretext_prepare = X1;
+const __pretext_layout = Z1;
+
+// ── Main Application ────────────────────────────────────────────────
+
+(async function() {
+
+// ── Particle Canvas ──────────────────────────────────────────────
+const canvas = document.getElementById('particle-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+const PARTICLE_COUNT = 70;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+function createParticle() {
+  const colors = ['rgba(77,217,192,', 'rgba(192,132,252,', 'rgba(245,200,66,', 'rgba(249,168,201,'];
+  const color = colors[Math.floor(Math.random() * colors.length)];
+  return {
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: (Math.random() - 0.5) * 0.4,
+    size: Math.random() * 2 + 0.5,
+    opacity: Math.random() * 0.5 + 0.1,
+    opacityDir: (Math.random() - 0.5) * 0.005,
+    color,
+    glowSize: Math.random() * 8 + 4,
+  };
+}
+
+function initParticles() {
+  particles = [];
+  for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(createParticle());
+}
+
+function drawParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (const p of particles) {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.opacity += p.opacityDir;
+    if (p.opacity > 0.6 || p.opacity < 0.05) p.opacityDir *= -1;
+    if (p.x < -10) p.x = canvas.width + 10;
+    if (p.x > canvas.width + 10) p.x = -10;
+    if (p.y < -10) p.y = canvas.height + 10;
+    if (p.y > canvas.height + 10) p.y = -10;
+    const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.glowSize);
+    gradient.addColorStop(0, p.color + p.opacity + ')');
+    gradient.addColorStop(1, p.color + '0)');
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.glowSize, 0, Math.PI * 2);
+    ctx.fillStyle = gradient;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = p.color + (p.opacity + 0.3) + ')';
+    ctx.fill();
+  }
+  requestAnimationFrame(drawParticles);
+}
+
+resizeCanvas();
+initParticles();
+drawParticles();
+window.addEventListener('resize', () => { resizeCanvas(); initParticles(); });
+
+// ── Nav scroll behavior ──────────────────────────────────────────
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+// ── Intersection Observer (scroll reveal) ───────────────────────
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => observer.observe(el));
+
+// ── Pretext text layout ──────────────────────────────────────────
+await document.fonts.ready;
+
+const ptElements = document.querySelectorAll('[data-pretext="true"]');
+const prepared = new Map();
+
+for (const el of ptElements) {
+  const text = el.textContent.trim();
+  if (!text) continue;
+  const font = getComputedStyle(el).font;
+  try {
+    prepared.set(el, __pretext_prepare(text, font));
+  } catch(e) {}
+}
+
+function relayout() {
+  for (const [el, handle] of prepared) {
+    try {
+      const lineHeight = parseFloat(getComputedStyle(el).lineHeight) || 24;
+      const { height } = __pretext_layout(handle, el.clientWidth, lineHeight);
+      if (height > 0) el.style.minHeight = `${height}px`;
+    } catch(e) {}
+  }
+}
+
+new ResizeObserver(() => relayout()).observe(document.body);
+relayout();
+
+// Re-prepare on contenteditable changes
+for (const el of ptElements) {
+  if (el.contentEditable === 'true') {
+    new MutationObserver(() => {
+      const text = el.textContent.trim();
+      if (!text) return;
+      const font = getComputedStyle(el).font;
+      try {
+        prepared.set(el, __pretext_prepare(text, font));
+        relayout();
+      } catch(e) {}
+    }).observe(el, { characterData: true, subtree: true, childList: true });
+  }
+}
+
+})();
+</script>
+</body>
+</html>
